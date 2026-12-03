@@ -77,7 +77,7 @@ class SubscriptionBillingService
      */
     public function generateRecurringInvoices()
     {
-        $daysBefore = (int) config('billing.invoice_generate_days_before_due', 7);
+        $daysBefore = (int) config('billing.invoice_generate_days_before_due', 14);
         $today = now()->startOfDay();
         $generated = 0;
         $skipped = 0;
@@ -125,7 +125,7 @@ class SubscriptionBillingService
                             'due_date' => $due->toDateString(),
                             'period_start' => $period['start']->toDateString(),
                             'period_end' => $period['end']->toDateString(),
-                            'notes' => 'Dibuat otomatis (H-'.(int) config('billing.invoice_generate_days_before_due', 7).' jatuh tempo)',
+                            'notes' => 'Dibuat otomatis (H-'.(int) config('billing.invoice_generate_days_before_due', 14).' jatuh tempo)',
                         ]);
                         $this->advanceNextBillingDate($subscription);
                     });
@@ -184,9 +184,12 @@ class SubscriptionBillingService
         return $suspended;
     }
 
+    /**
+     * Prepaid: invoice pertama jatuh tempo di tanggal mulai (bayar dulu, baru pakai).
+     */
     public function firstBillingDueDate(SubscriptionPlan $plan, Carbon $startsAt)
     {
-        return $this->nextDueDateAfter($startsAt->copy()->startOfDay(), $plan);
+        return $startsAt->copy()->startOfDay();
     }
 
     public function nextAnniversaryDueDate(Carbon $startsAt, SubscriptionPlan $plan, Carbon $onOrAfter)
@@ -230,13 +233,15 @@ class SubscriptionBillingService
     }
 
     /**
+     * Prepaid: jatuh tempo = awal masa sewa yang dibayar, bukan akhir masa yang sudah dipakai.
+     *
      * @return array{start: \Carbon\Carbon, end: \Carbon\Carbon}
      */
     public function periodForDueDate(Subscription $subscription, Carbon $dueDate)
     {
         $plan = $subscription->plan;
-        $end = $dueDate->copy()->startOfDay();
-        $start = $this->previousDueDate($end, $plan);
+        $start = $dueDate->copy()->startOfDay();
+        $end = $this->nextDueDateAfter($start, $plan);
 
         return ['start' => $start, 'end' => $end];
     }
@@ -250,17 +255,6 @@ class SubscriptionBillingService
         }
 
         return $dueDate->addMonth();
-    }
-
-    protected function previousDueDate(Carbon $dueDate, SubscriptionPlan $plan)
-    {
-        $dueDate = $dueDate->copy()->startOfDay();
-
-        if ($plan->billing_interval === SubscriptionPlan::INTERVAL_YEAR) {
-            return $dueDate->subYear();
-        }
-
-        return $dueDate->subMonth();
     }
 
     protected function hasOpenInvoice(Subscription $subscription)

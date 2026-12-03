@@ -33,7 +33,7 @@
     $totalPaid = $subscription->invoices->sum('amount_paid');
     $outstanding = max(0, $totalInvoiced - $totalPaid);
 
-    $generateDays = (int) config('billing.invoice_generate_days_before_due', 7);
+    $generateDays = (int) config('billing.invoice_generate_days_before_due', 14);
 @endphp
 
 @section('breadcrumb')
@@ -259,9 +259,9 @@
                     @if ($billingScheduleHint && $subscription->starts_at)
                         <div class="schedule-hint mt-3 mb-0 text-muted">
                             <i class="fas fa-sync-alt mr-1 text-info"></i>
-                            Siklus billing: mulai <strong>{{ $subscription->starts_at->format('d/m/Y') }}</strong>,
-                            perpanjangan pertama <strong>{{ $billingScheduleHint->format('d/m/Y') }}</strong>.
-                            Invoice recurring dibuat <strong>H-{{ $generateDays }}</strong> sebelum jatuh tempo.
+                            Bayar di muka: invoice pertama jatuh tempo <strong>{{ $subscription->starts_at->format('d/m/Y') }}</strong>
+                            (periode sampai <strong>{{ $billingScheduleHint->format('d/m/Y') }}</strong>).
+                            Invoice berikutnya dibuat <strong>H-{{ $generateDays }}</strong> sebelum perpanjangan.
                         </div>
                     @endif
                 </div>

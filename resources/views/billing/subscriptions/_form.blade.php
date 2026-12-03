@@ -73,9 +73,9 @@
         </div>
         <div class="callout callout-info mb-0 py-2">
             <p class="mb-0 small">
-                <strong>Jatuh tempo otomatis</strong> dihitung dari tanggal mulai + interval paket
-                (contoh tahunan: mulai 01/12/2025 → bayar lagi 01/12/2026).
-                Invoice dibuat otomatis <strong>H-{{ (int) config('billing.invoice_generate_days_before_due', 7) }}</strong> sebelum jatuh tempo.
+                <strong>Bayar di muka:</strong> invoice mencakup masa sewa yang akan dipakai
+                (contoh tahunan: jatuh tempo 01/12/2026 → periode 01/12/2026 — 01/12/2027).
+                Invoice dibuat otomatis <strong>H-{{ (int) config('billing.invoice_generate_days_before_due', 14) }}</strong> sebelum jatuh tempo.
             </p>
         </div>
     </div>
@@ -102,7 +102,7 @@
                     <input type="checkbox" class="custom-control-input" name="create_initial_invoice" value="1" id="create_initial_invoice" {{ old('create_initial_invoice') ? 'checked' : '' }}>
                     <label class="custom-control-label" for="create_initial_invoice">
                         Buat invoice periode pertama sekarang
-                        <span class="text-muted">(biasanya tidak perlu — sistem yang buat H-{{ (int) config('billing.invoice_generate_days_before_due', 7) }})</span>
+                        <span class="text-muted">(biasanya tidak perlu — sistem yang buat H-{{ (int) config('billing.invoice_generate_days_before_due', 14) }})</span>
                     </label>
                 </div>
             </div>

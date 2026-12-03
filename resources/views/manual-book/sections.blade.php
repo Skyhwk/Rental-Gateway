@@ -199,7 +199,7 @@
             <li><strong>Client</strong> dan <strong>Aplikasi</strong> harus cocok (aplikasi milik client itu).</li>
             <li><strong>Paket</strong> menentukan interval tagihan: bulanan atau tahunan — bukan harga wajib dari paket.</li>
             <li><strong>Nominal tagihan (Rp)</strong> — isi langsung jumlah yang akan muncul di invoice (mis. 500000).</li>
-            <li><strong>Mulai</strong> — tanggal mulai periode langganan.</li>
+            <li><strong>Mulai</strong> — tanggal mulai layanan; invoice pertama jatuh tempo di tanggal ini (bayar di muka).</li>
             <li><strong>Toleransi (hari)</strong> — grace period setelah jatuh tempo sebelum auto-suspend (contoh: 3 hari).</li>
             <li><strong>Status langganan</strong> — biasanya Aktif untuk pelanggan bayar.</li>
         </ul>
@@ -221,8 +221,9 @@
         <h4>Kapan invoice dibuat otomatis?</h4>
         <ul>
             <li>Saat buat langganan dengan centang <strong>Buat invoice awal otomatis</strong>.</li>
-            <li>Secara berkala oleh sistem <strong>sebelum jatuh tempo</strong> (standar H-7 hari; bisa diubah IT menjadi H-1 untuk tagihan dadakan).</li>
+            <li>Secara berkala oleh sistem <strong>sebelum jatuh tempo</strong> (standar H-14 hari; bisa diubah IT menjadi H-1 untuk tagihan dadakan).</li>
         </ul>
+        <p>Model tagihan adalah <strong>bayar di muka</strong>: periode di invoice adalah masa sewa yang akan dipakai (bukan masa yang sudah lewat). Contoh tahunan: jatuh tempo 01/12/2026 → periode 01/12/2026 — 01/12/2027.</p>
         <p>Invoice baru otomatis berstatus <strong>Belum dibayar (unpaid)</strong>. Sistem tidak membuat invoice berikutnya jika masih ada tagihan terbuka (belum lunas).</p>
         <h4>Invoice manual</h4>
         <p>Dari <strong>Detail langganan</strong> → tombol <strong>Buat invoice baru</strong> — gunakan jika perlu tagihan extra di luar jadwal.</p>
@@ -328,8 +329,8 @@
             <dd class="col-sm-9">Tanggal deadline pembayaran invoice.</dd>
             <dt class="col-sm-3">Toleransi</dt>
             <dd class="col-sm-9">Hari extra setelah jatuh tempo sebelum akses otomatis ditangguhkan.</dd>
-            <dt class="col-sm-3">H-7 / H-1</dt>
-            <dd class="col-sm-9">Invoice otomatis dibuat 7 atau 1 hari sebelum jatuh tempo.</dd>
+            <dt class="col-sm-3">H-14 / H-1</dt>
+            <dd class="col-sm-9">Invoice otomatis dibuat 14 atau 1 hari sebelum jatuh tempo.</dd>
         </dl>
     </div>
 </div>
@@ -350,7 +351,7 @@
         <h4>Backend down padahal website normal?</h4>
         <p>Health cek ke port backend, bukan domain publik. Lapor IT jika probe URL di detail aplikasi salah.</p>
         <h4>Invoice otomatis tidak muncul?</h4>
-        <p>Cek: masih ada invoice belum lunas? Tanggal langganan (<code>next billing</code>) sudah diisi? Tunggu jadwal H-7 atau minta IT jalankan proses billing manual.</p>
+        <p>Cek: masih ada invoice belum lunas? Tanggal langganan (<code>next billing</code>) sudah diisi? Tunggu jadwal H-14 atau minta IT jalankan proses billing manual.</p>
         <h4>Tidak bisa simpan / menu hilang?</h4>
         <p>Role Anda mungkin Viewer — hubungi Super Admin. Atau sesi login expired — login ulang.</p>
         <p class="mb-0"><strong>Butuh bantuan teknis server?</strong> Siapkan: nama client, nama aplikasi, domain, screenshot halaman detail aplikasi + invoice terkait.</p>

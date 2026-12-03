@@ -300,7 +300,7 @@ Registrasi `/register` **tidak** tersedia; tambah user lanjutan via tinker / fit
 |----------|------------|
 | `BILLING_AUTO_ACTIVATE_ON_PAYMENT` | Aktifkan akses setelah pembayaran diverifikasi |
 | `BILLING_AUTO_SUSPEND` | Suspend otomatis setelah grace |
-| `BILLING_INVOICE_GENERATE_DAYS_BEFORE` | **7** = invoice otomatis H-7 sebelum jatuh tempo |
+| `BILLING_INVOICE_GENERATE_DAYS_BEFORE` | **14** = invoice otomatis H-14 sebelum jatuh tempo |
 | `BILLING_SUSPEND_AT_TIME` | Jam efektif suspend (mis. `09:00`) |
 | `BILLING_SUSPEND_RUN_AT` | Jam scheduler cek suspend (mis. `09:05`) |
 | `BILLING_INVOICE_PREFIX` | Prefix nomor invoice (`INV-XXXXXX`) |

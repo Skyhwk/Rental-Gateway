@@ -200,8 +200,11 @@ class SubscriptionController extends Controller
 
         $billingScheduleHint = null;
         if ($subscription->plan && $subscription->starts_at) {
-            $billingScheduleHint = app(SubscriptionBillingService::class)
-                ->firstBillingDueDate($subscription->plan, $subscription->starts_at->copy());
+            $billing = app(SubscriptionBillingService::class);
+            $billingScheduleHint = $billing->nextDueDateAfter(
+                $subscription->starts_at->copy(),
+                $subscription->plan
+            );
         }
 
         return view('billing.subscriptions.show', compact('subscription', 'billingScheduleHint'));

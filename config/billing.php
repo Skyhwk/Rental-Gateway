@@ -7,8 +7,8 @@ return [
     'suspend_at_time' => env('BILLING_SUSPEND_AT_TIME', '09:00'),
     /** Jam scheduler menjalankan cek suspend (sedikit setelah suspend_at_time) */
     'suspend_run_at' => env('BILLING_SUSPEND_RUN_AT', '09:05'),
-    /** Buat invoice otomatis saat today >= jatuh_tempo - N hari (7 = H-7, 1 = H-1). */
-    'invoice_generate_days_before_due' => (int) env('BILLING_INVOICE_GENERATE_DAYS_BEFORE', 7),
+    /** Buat invoice otomatis saat today >= jatuh_tempo - N hari (14 = H-14, 1 = H-1). */
+    'invoice_generate_days_before_due' => (int) env('BILLING_INVOICE_GENERATE_DAYS_BEFORE', 14),
     /** Format nomor: {prefix}-{6 hex huruf besar}, contoh INV-A3F2B1 */
     'invoice_number_prefix' => env('BILLING_INVOICE_PREFIX', 'INV'),
     'payment_proof_disk' => env('BILLING_PAYMENT_PROOF_DISK', 'local'),

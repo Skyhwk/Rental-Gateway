@@ -144,7 +144,7 @@ class BillingTest extends TestCase
         $this->assertMatchesRegularExpression('/^INV-[0-9A-F]{6}$/', $invoice->invoice_number);
     }
 
-    public function test_yearly_subscription_first_due_is_one_year_after_start(): void
+    public function test_yearly_subscription_first_due_is_start_date_prepaid(): void
     {
         $plan = SubscriptionPlan::create([
             'name' => 'Enterprise Yearly',
@@ -157,7 +157,26 @@ class BillingTest extends TestCase
             Carbon::parse('2025-12-01')
         );
 
-        $this->assertSame('2026-12-01', $due->toDateString());
+        $this->assertSame('2025-12-01', $due->toDateString());
+    }
+
+    public function test_invoice_period_covers_upcoming_service_not_past_usage(): void
+    {
+        $plan = SubscriptionPlan::create([
+            'name' => 'Enterprise Yearly',
+            'billing_interval' => SubscriptionPlan::INTERVAL_YEAR,
+            'is_active' => true,
+        ]);
+
+        ['subscription' => $subscription] = $this->billingFixture();
+        $subscription->update(['subscription_plan_id' => $plan->id]);
+        $subscription->load('plan');
+
+        $due = Carbon::parse('2026-12-01');
+        $period = app(SubscriptionBillingService::class)->periodForDueDate($subscription, $due);
+
+        $this->assertSame('2026-12-01', $period['start']->toDateString());
+        $this->assertSame('2027-12-01', $period['end']->toDateString());
     }
 
     public function test_suspend_on_due_date_when_grace_zero(): void
@@ -192,7 +211,8 @@ class BillingTest extends TestCase
         ['subscription' => $subscription] = $this->billingFixture();
 
         $subscription->invoices()->forceDelete();
-        $subscription->update(['next_billing_date' => now()->addDays(7)->toDateString()]);
+        $due = now()->addDays(7)->startOfDay();
+        $subscription->update(['next_billing_date' => $due->toDateString()]);
 
         $result = app(SubscriptionBillingService::class)->generateRecurringInvoices();
 
@@ -200,6 +220,9 @@ class BillingTest extends TestCase
         $this->assertDatabaseHas('invoices', [
             'subscription_id' => $subscription->id,
             'status' => Invoice::STATUS_UNPAID,
+            'due_date' => $due->toDateString(),
+            'period_start' => $due->toDateString(),
+            'period_end' => $due->copy()->addMonth()->toDateString(),
         ]);
     }
 

@@ -58,7 +58,7 @@ class InvoiceService
     }
 
     /**
-     * Jatuh tempo & periode mengikuti jadwal langganan (next_billing_date), bukan hari ini +7.
+     * Jatuh tempo & periode prepaid: due = awal masa sewa yang akan dipakai (bukan masa yang sudah lewat).
      *
      * @return array{due_date: string, period_start: string, period_end: string}
      */
